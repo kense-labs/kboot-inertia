@@ -1,13 +1,13 @@
 KLOCK	1
-project	kboot_inertia	.	0.2.0	e4d6a448f9335ec8b1add8ab43806c801cd59d12bfa0d34f102abd12559e2e86
-path	kboot_ddd	../kboot-ddd	0.2.0		a16040294eb31d371aaad95e76ff88ec2f5b2fd97846b5281378f8aee343fc18	
-path	kboot_http	../kboot-http	0.2.0		81cb3cfafbcdf656980ed269eb346604bda6b11e7638703bd5e0f6fa8426e886	
-path	kboot_validation	../kboot-validation	0.2.0		961009546db40a807199317d8d8180167fde46699ddcec63e5c24a9e919f4d71	
-path	kboot_config	../kboot-config	0.2.0		7b7b2d3e2cd6fa01aa7361333dd298389b1bddfbc0ae2f9649afe922fb368622	
+project	kboot_inertia	.	0.3.0	f5c36d19a0c28830c888832e10b68a66e4623d766faca72fa7b05bb34e63547f
+path	kboot_ddd	../kboot-ddd	0.3.0		00982224f5c4004ac1f7ac400115747ed08a1cedae4e8432f74a9a27f6e3a009	
+path	kboot_http	../kboot-http	0.3.0		46822843ed9f2426ade2ed9eddd5aff247ebcc860bc4baf172ac9b2131b6f222	
+path	kboot_validation	../kboot-validation	0.3.0		285ea4cf54c3cf803b37a11a970cd603f61428bb11684154ecf596ac1f8ccb90	
+path	kboot_config	../kboot-config	0.3.0		52aa6c0ff899e8d8b67e971ce7375faea04cdfad46fc719fcd61d2e81791a26b	
 edge	0	1	run	
 edge	0	2	run	
 edge	0	3	run	
 edge	2	1	run	
 edge	2	4	run	
 edge	3	1	run	
-checksum	7843612db6ff807837b9a3058205f3d58f7317f69a5d29c2c9016d72e4c960f0
+checksum	2584cd8deded50970328dd0f653586e80de9c9da292cca78b68b98f0d9cdaf78
