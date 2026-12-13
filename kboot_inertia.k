@@ -1,4 +1,4 @@
-// KBoot Inertia — First-class Inertia.js server adapter (mirrors Laravel Rust's Inertia pillar).
+// KBoot Inertia — Pure-K Server-Driven SPA Protocol Adapter (versioned responses, partial reloads, shared props).
 // Handles X-Inertia JSON negotiation, X-Inertia-Version 409 hard reload, partial prop filtering,
 // shared props, and initial HTML SPA shell rendering with escaped data-page payload.
 
