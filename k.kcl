@@ -1,6 +1,6 @@
 package {
     name = "kboot_inertia"
-    version = "0.3.0"
+    version = "0.4.0"
     license = "MIT"
     description = "Full Inertia.js server protocol for KBoot: X-Inertia JSON pages, asset version 409 conflict reload, partial prop reloads, shared props, and HTML SPA shell rendering."
     edition = "2026"
