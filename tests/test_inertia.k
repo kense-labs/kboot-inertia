@@ -11,30 +11,30 @@ fn main() {
     kboot_inertia::page_prop_raw(page, "errors", "{}");
 
     // 1. Standard browser GET -> HTML shell with escaped data-page
-    var req1 = kboot_http::Request { .. };
-    var resp1 = kboot_http::Response { .. };
+    var req1 = kboot_http::RequestSync { .. };
+    var resp1 = kboot_http::ResponseSync { .. };
     kboot_inertia::render(req1, resp1, page);
     assert(resp1.status == 200);
     assert(find(resp1.body, "data-page=\"") >= 0);
     assert(find(resp1.body, "Workspaces/Show") >= 0);
 
     // 2. X-Inertia JSON request with matching version & partial reload!
-    var req2 = kboot_http::Request { .. };
+    var req2 = kboot_http::RequestSync { .. };
     req2.headers.push(kboot_http::HeaderKV { name: "X-Inertia", value: "true" });
     req2.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Version", value: "v2026.12" });
     req2.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Partial-Component", value: "Workspaces/Show" });
     req2.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Partial-Data", value: "onlineAgents" });
-    var resp2 = kboot_http::Response { .. };
+    var resp2 = kboot_http::ResponseSync { .. };
     kboot_inertia::render(req2, resp2, page);
     assert(resp2.status == 200);
     assert(find(resp2.body, "\"onlineAgents\":5") >= 0);
     assert(find(resp2.body, "\"name\"") < 0); // filtered out by partial reload!
 
     // 3. Stale asset version -> 409 Conflict with X-Inertia-Location
-    var req3 = kboot_http::Request { .. };
+    var req3 = kboot_http::RequestSync { .. };
     req3.headers.push(kboot_http::HeaderKV { name: "X-Inertia", value: "true" });
     req3.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Version", value: "v2026.01" });
-    var resp3 = kboot_http::Response { .. };
+    var resp3 = kboot_http::ResponseSync { .. };
     kboot_inertia::render(req3, resp3, page);
     assert(resp3.status == 409);
 
@@ -43,7 +43,7 @@ fn main() {
     kboot_inertia::page_init(xss_page, "Sec/Test", "//evil.example/phish", "v2");
     xss_page.title = "</title><script>alert(1)</script>";
     kboot_inertia::page_prop_raw(xss_page, "bad", "{corrupt");
-    var resp_xss = kboot_http::Response { .. };
+    var resp_xss = kboot_http::ResponseSync { .. };
     kboot_http::resp_set_header(resp_xss, "Vary", "Origin");
     kboot_inertia::render(req1, resp_xss, xss_page);
     assert(find(resp_xss.body, "<script>") < 0);
@@ -57,9 +57,9 @@ fn main() {
     }
     assert(saw_vary);
 
-    var req4 = kboot_http::Request { .. };
+    var req4 = kboot_http::RequestSync { .. };
     req4.headers.push(kboot_http::HeaderKV { name: "X-Inertia", value: "true" });
-    var resp4 = kboot_http::Response { .. };
+    var resp4 = kboot_http::ResponseSync { .. };
     kboot_inertia::render(req4, resp4, xss_page);
     assert(resp4.status == 409);
     var safe_loc = false;
@@ -103,18 +103,18 @@ fn main() {
     var pj_direct: u8[>..] = [];
     kboot_inertia::render_page_json(empty_comp, "", pj_direct);
     assert(find(pj_direct, "\"active\":true") >= 0 && find(pj_direct, "\"email\":\"bad email\"") >= 0);
-    var req_p4 = kboot_http::Request { .. };
+    var req_p4 = kboot_http::RequestSync { .. };
     req_p4.headers.push(kboot_http::HeaderKV { name: "X-Inertia", value: " true " });
     req_p4.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Version", value: "v1" });
     req_p4.headers.push(kboot_http::HeaderKV { name: "X-Inertia-Partial-Except", value: "user" });
-    var resp_p4 = kboot_http::Response { .. };
+    var resp_p4 = kboot_http::ResponseSync { .. };
     kboot_inertia::render(req_p4, resp_p4, empty_comp);
     assert(resp_p4.status == 200 && find(resp_p4.body, "\"user\":\"alice_updated\"") >= 0);
 
     // Fluent UFCS InertiaPage chaining
     var fp = kboot_inertia::InertiaPage { .. };
-    var freq = kboot_http::Request { .. };
-    var fresp = kboot_http::Response { .. };
+    var freq = kboot_http::RequestSync { .. };
+    var fresp = kboot_http::ResponseSync { .. };
     fp.init("Orders/Index", "/orders", "v2")
       .with_title("Orders Console")
       .prop_str("filter", "active")

@@ -154,11 +154,50 @@ fn render_page_json(p: const InertiaPage&, partial_only: const u8[:], out: u8[>.
     render_page_json_filtered(p, partial_only, "", out);
 }
 
-// Respond to an HTTP request using the Inertia.js v2 protocol:
+// Respond to an Async-First HTTP request using the Inertia.js v2 protocol:
 // - If `X-Inertia: true` and `GET` with mismatched `X-Inertia-Version` -> 409 + `X-Inertia-Location`
 // - If `X-Inertia: true` -> 200 JSON page object (respecting Partial-Data & Partial-Except) + `X-Inertia: true` + `Vary: X-Inertia`
 // - Otherwise -> 200 HTML shell `<div id="app" data-page="..."></div>`
 fn render(req: const kboot_http::Request&, resp: kboot_http::Response&, p: const InertiaPage&) {
+    let is_inertia = kboot_http::eq_fold(trim(kboot_http::header(req, "X-Inertia")), "true");
+    let _ = resp.header("Vary", "X-Inertia, X-Inertia-Version, X-Inertia-Partial-Component, X-Inertia-Partial-Data, X-Inertia-Partial-Except");
+
+    if is_inertia {
+        let client_ver = trim(kboot_http::header(req, "X-Inertia-Version"));
+        if kboot_http::eq_fold(req.method[..req.method_len], "GET") && p.version.len > 0 && client_ver != p.version[..] {
+            let safe_loc = if is_safe_inertia_location(p.url[..]) { p.url[..] } else { "/" };
+            let _ = resp.header("X-Inertia-Location", safe_loc).empty(409);
+            return;
+        }
+        let partial_comp = trim(kboot_http::header(req, "X-Inertia-Partial-Component"));
+        let partial_match = p.component.len > 0 && partial_comp == p.component[..];
+        let partial_data = if partial_match { trim(kboot_http::header(req, "X-Inertia-Partial-Data")) } else { "" };
+        let partial_except = if partial_match { trim(kboot_http::header(req, "X-Inertia-Partial-Except")) } else { "" };
+        var payload: u8[>..] = [];
+        render_page_json_filtered(p, partial_data, partial_except, payload);
+        let _ = resp.header("X-Inertia", "true").json(200, payload[..]);
+        return;
+    }
+
+    var payload: u8[>..] = [];
+    render_page_json(p, "", payload);
+    var escaped: u8[>..] = [];
+    html_escape_attr(payload[..], escaped);
+    var escaped_title: u8[>..] = [];
+    html_escape_attr(p.title[..], escaped_title);
+
+    var html: u8[>..] = [];
+    format(html,
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>",
+        escaped_title[..],
+        "</title></head><body><div id=\"app\" data-page=\"",
+        escaped[..],
+        "\"></div></body></html>");
+    let _ = resp.html(200, html[..]);
+}
+
+// Sync overload (`kboot_http::RequestSync` / `kboot_http::ResponseSync`)
+fn render(req: const kboot_http::RequestSync&, resp: kboot_http::ResponseSync&, p: const InertiaPage&) {
     let is_inertia = kboot_http::eq_fold(trim(kboot_http::req_header(req, "X-Inertia")), "true");
     kboot_http::resp_append_vary(resp, "X-Inertia");
     kboot_http::resp_append_vary(resp, "X-Inertia-Version");
@@ -243,5 +282,9 @@ fn with_errors(p: InertiaPage&, bag: const kboot_validation::ValidationBag&) -> 
 }
 
 fn render_to(p: const InertiaPage&, req: const kboot_http::Request&, resp: kboot_http::Response&) {
+    render(req, resp, p);
+}
+
+fn render_to(p: const InertiaPage&, req: const kboot_http::RequestSync&, resp: kboot_http::ResponseSync&) {
     render(req, resp, p);
 }
