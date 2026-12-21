@@ -1,9 +1,9 @@
 KLOCK	1
 project	kboot_inertia	.	0.5.0	d9495d9c6a1ef3cb0a244537e312d19f498e62425fd069b071e47249a166068a
-git	kboot_ddd	https://github.com/kense-labs/kboot-ddd	0.5.0	b1b50ef92a05d0c3702945b229e84e00229702ce	41ef912613abd9d3c892e352e48cf0e0fab65398c3fb1cdb5106e6e99270c72a	main
-git	kboot_http	https://github.com/kense-labs/kboot-http	0.5.0	0b0f07bb98b113ca0a919ec114e3732ef49f49df	f86ce5d6d6451dbabee372eabd837854b85e17dfea986d13a94c4ab43d7daf96	main
-git	kboot_validation	https://github.com/kense-labs/kboot-validation	0.5.0	edd6181b19af2529d268aaef09f366808bd5ea40	8e7c39028277a3ad82b6014733e1477f8279e172d1f7a292c7f51b902487d61e	main
-git	kboot_config	https://github.com/kense-labs/kboot-config	0.5.0	a8db7ea0728dd053792e408b3f59c4c78b93aca7	ea67855a400a8b8bd2a81386e177073e144cbf9833be355a960062661a428c45	main
+git	kboot_ddd	https://github.com/kense-labs/kboot-ddd	0.5.0	91d4077cff5293b33bfd49caf80df3d801a1994b	ac1dfd6dc57a2ed4ce970876b0f5becc2a0ed5b3bbc62f3ea8e790e70ed83733	main
+git	kboot_http	https://github.com/kense-labs/kboot-http	0.5.0	11a5f03878739c68f72060a6cc54a2bf02bb4826	70632a085567607cba3cc39e234d3784232e007a69bd7de3a1e2d0619f0f6f85	main
+git	kboot_validation	https://github.com/kense-labs/kboot-validation	0.5.0	a6a42c893d3f9c7d524f9f8953b21c50573d2488	353f21b1899e5cbf98d6a48d6fad29ce5592bb2fceaa76641a9197abf21a5192	main
+git	kboot_config	https://github.com/kense-labs/kboot-config	0.5.0	30eda7fd1f0ed09db48cb666a0daba4f300ae91d	e9ae7c5463b8bd2a8d5c0220c315820c74307d9bf21fdf04873adee9f7cbc0ae	main
 edge	0	1	run	main
 edge	0	2	run	main
 edge	0	3	run	main
@@ -11,4 +11,4 @@ edge	2	1	run	main
 edge	2	4	run	main
 edge	2	3	run	main
 edge	3	1	run	main
-checksum	be14e751fbce7fd9ac5364ffa5ecda5814ba377a36c0684179dc5e1ecf46b615
+checksum	5cd03a19fe067d0af9aeb3f6931f81a09d725db14a58081db8eb3d80a74adef9

@@ -101,10 +101,11 @@ fn in_partial_list(csv: const u8[:], key: const u8[:]) -> bool {
     return false;
 }
 
-fn is_safe_inertia_location(url: const u8[:]) -> bool {
-    if url.len == 0 || url[0] != '/' { return false; }
+checkfree fn is_safe_inertia_location(url: const u8[:]) -> bool {
+    guard url.len > 0 && url[0] == '/' else { return false; }
     if url.len >= 2 && (url[1] == '/' || url[1] == '\\') { return false; }
-    for c in url {
+    for i in 0..url.len {
+        let c = url[i];
         if c <= 32 || c == 127 { return false; }
     }
     return true;
